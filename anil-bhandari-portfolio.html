@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anil Bhandari — IELTS Trainer & Education Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0F1B2D;
+    --navy-mid: #162438;
+    --gold: #C9A84C;
+    --gold-light: #E8C875;
+    --teal: #3D7A8A;
+    --teal-light: #5A9CAE;
+    --cream: #F7F5F0;
+    --cream-dark: #EDE9E1;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15, 27, 45, 0.96);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(247, 245, 240, 0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    padding: 80px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 76, 0.12);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(61, 122, 138, 0.15);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.12;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-size: 1.05rem;
+    color: var(--teal-light);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    color: rgba(247, 245, 240, 0.7);
+    line-height: 1.8;
+    max-width: 460px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    color: var(--gold);
+    text-decoration: none;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border-radius: 3px;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201, 168, 76, 0.08); }
+
+  /* STATS PANEL */
+  .stats-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201, 168, 76, 0.18);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .stat-item { }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-number span {
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: rgba(247,245,240,0.55);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .stat-divider {
+    height: 1px;
+    background: rgba(201, 168, 76, 0.12);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 90px 5%;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+
+  /* EXPERIENCE */
+  .experience-section {
+    background: var(--cream);
+  }
+
+  .exp-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 2px solid var(--cream-dark);
+    padding-left: 2rem;
+    margin-left: 0.5rem;
+  }
+
+  .exp-card {
+    position: relative;
+    padding: 0 0 3rem 0;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: -2.6rem;
+    top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .exp-card:last-child { padding-bottom: 0; }
+
+  .exp-date {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-org {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    font-weight: 500;
+    margin-bottom: 0.9rem;
+  }
+
+  .exp-desc {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+  }
+
+  .exp-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.28rem 0.75rem;
+    border-radius: 2px;
+    background: var(--cream-dark);
+    color: var(--text-mid);
+    letter-spacing: 0.04em;
+  }
+
+  /* SKILLS */
+  .skills-section {
+    background: var(--navy);
+  }
+
+  .skills-section .section-heading {
+    color: var(--cream);
+  }
+
+  .skills-section .section-eyebrow {
+    color: var(--gold);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 1.75rem 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+    background: rgba(201, 168, 76, 0.05);
+  }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.9rem;
+    display: block;
+  }
+
+  .skill-cat {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-items {
+    font-size: 0.88rem;
+    color: rgba(247,245,240,0.65);
+    line-height: 1.7;
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements-section {
+    background: var(--cream-dark);
+  }
+
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .ach-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 2rem 1.5rem;
+    border-top: 3px solid var(--gold);
+  }
+
+  .ach-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .ach-desc {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cert-badge {
+    background: var(--navy);
+    color: var(--cream);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.5rem 1.2rem;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--teal);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-school {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  .edu-year {
+    font-size: 0.8rem;
+    color: var(--teal);
+    font-weight: 500;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--navy);
+    text-align: center;
+  }
+
+  .contact-section .section-heading { color: var(--cream); }
+  .contact-section .section-eyebrow { color: var(--gold); }
+
+  .contact-tagline {
+    color: rgba(247,245,240,0.6);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    margin-top: -2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(247,245,240,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+  }
+
+  .contact-link:hover { color: var(--gold); border-color: rgba(201,168,76,0.3); }
+
+  /* FOOTER */
+  footer {
+    background: #080F1A;
+    padding: 1.5rem 5%;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(247,245,240,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .stats-panel { flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+    .stat-divider { display: none; }
+    .nav-links { display: none; }
+    .edu-card { flex-direction: column; gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Anil Bhandari</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-label">Education Professional · Nepal</p>
+      <h1 class="hero-name">Anil<br /><span>Bhandari</span></h1>
+      <p class="hero-title">IELTS / PTE / Duolingo Trainer &amp; Academic Counselor</p>
+      <p class="hero-bio">
+        Helping students unlock international university admissions across Australia, UK, Canada, USA, and Japan. 
+        3+ years of structured test preparation, visa documentation expertise, and a zero-rejection compliance record.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#experience" class="btn-outline">View Experience</a>
+      </div>
+    </div>
+
+    <div class="stats-panel" id="stats-panel">
+      <div class="stat-item">
+        <div class="stat-number"><span id="cnt-students">0</span><span>+</span></div>
+        <div class="stat-label">Students Guided to Admissions</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number"><span id="cnt-countries">0</span></div>
+        <div class="stat-label">Destination Countries</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number"><span id="cnt-band">6.5</span><span>–7.5+</span></div>
+        <div class="stat-label">Consistent IELTS Band Range</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number"><span id="cnt-years">3</span><span>+</span></div>
+        <div class="stat-label">Years of Industry Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="section-inner">
+    <p class="section-eyebrow">Career</p>
+    <h2 class="section-heading">Professional Experience</h2>
+
+    <div class="exp-grid">
+
+      <div class="exp-card">
+        <div class="exp-date">May 2025 – Present</div>
+        <div class="exp-role">IELTS Instructor</div>
+        <div class="exp-org">ChapterTwo Education Services, Nepal</div>
+        <div class="exp-desc">
+          Conducts intensive IELTS preparation covering all four modules — Listening, Reading, Writing, and Speaking. 
+          Develops training materials aligned with the latest Cambridge exam formats.
+        </div>
+        <div class="exp-tags">
+          <span class="tag">IELTS</span>
+          <span class="tag">Material Design</span>
+          <span class="tag">4-Module Training</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-date">May 2024 – Present</div>
+        <div class="exp-role">IELTS, PTE &amp; Duolingo Instructor</div>
+        <div class="exp-org">Digi Global Education Consultancy Pvt. Ltd., Manigram</div>
+        <div class="exp-desc">
+          Delivers structured instruction for IELTS, PTE Academic, and Duolingo English Test to diverse student cohorts, 
+          driving consistent score improvements into the Band 6.5–7.5+ range. Designs customised study plans, 
+          mock test schedules, and one-on-one coaching sessions with targeted remediation strategies.
+        </div>
+        <div class="exp-tags">
+          <span class="tag">IELTS</span>
+          <span class="tag">PTE Academic</span>
+          <span class="tag">Duolingo</span>
+          <span class="tag">Study Plan Design</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-date">June 2023 – May 2025</div>
+        <div class="exp-role">Academic Counselor &amp; Language Instructor</div>
+        <div class="exp-org">Once Education Consultancy Pvt. Ltd., Butwal</div>
+        <div class="exp-desc">
+          Provided end-to-end academic counseling to 100+ students annually — from university selection and application 
+          packaging to visa documentation for Australia, UK, Canada, USA, and Japan. Simultaneously delivered language 
+          proficiency training, enabling seamless student progression from test prep to enrollment.
+        </div>
+        <div class="exp-tags">
+          <span class="tag">Academic Counseling</span>
+          <span class="tag">Visa Documentation</span>
+          <span class="tag">Australia · UK · Canada · USA · Japan</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-date">June 2022 – June 2023</div>
+        <div class="exp-role">Documentation Officer</div>
+        <div class="exp-org">Avenue Education Consultancy Pvt. Ltd., Butwal</div>
+        <div class="exp-desc">
+          Designed and implemented document verification frameworks that reduced processing time by 30% and achieved 
+          zero visa rejections due to documentation errors. Managed end-to-end student file preparation: financial 
+          documents, academic transcripts, SOP reviews, and visa applications across multiple destination countries.
+        </div>
+        <div class="exp-tags">
+          <span class="tag">Document Verification</span>
+          <span class="tag">SOP Review</span>
+          <span class="tag">Compliance</span>
+          <span class="tag">30% Efficiency Gain</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-inner">
+    <p class="section-eyebrow">Expertise</p>
+    <h2 class="section-heading">Skills &amp; Capabilities</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <span class="skill-icon">🎯</span>
+        <div class="skill-cat">Language Training</div>
+        <div class="skill-items">IELTS Instruction · PTE Academic Coaching · Duolingo English Test · Test Strategy Development</div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🌏</span>
+        <div class="skill-cat">Counseling &amp; Operations</div>
+        <div class="skill-items">Academic Counseling · University Admissions Guidance · Visa Documentation · Student Lifecycle Management</div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">📊</span>
+        <div class="skill-cat">Business &amp; Finance</div>
+        <div class="skill-items">Tally ERP · Financial Documentation · Business Reporting · Basic Accounting (BBA – Accounting &amp; Finance)</div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🤝</span>
+        <div class="skill-cat">Soft Skills</div>
+        <div class="skill-items">Cross-cultural Communication · Individual Counseling · Team Collaboration · Process Optimization</div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🗣️</span>
+        <div class="skill-cat">Languages</div>
+        <div class="skill-items">English — Professional Working Proficiency (IELTS 7.0) · Nepali — Native</div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🏅</span>
+        <div class="skill-cat">Certifications</div>
+        <div class="skill-items">Australia &amp; Canada Counsellor Courses · Pearson PTE Train the Trainer · Tally ERP · Basic Accounting</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements-section" id="achievements">
+  <div class="section-inner">
+    <p class="section-eyebrow">Impact</p>
+    <h2 class="section-heading">Key Achievements</h2>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-num">200+</div>
+        <div class="ach-desc">Students successfully guided to international university admissions across 5 countries.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">30%</div>
+        <div class="ach-desc">Reduction in document processing time through innovative verification frameworks at Avenue Education Consultancy.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">0</div>
+        <div class="ach-desc">Visa rejections due to documentation errors — maintaining a flawless compliance record throughout tenure.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">7.5+</div>
+        <div class="ach-desc">IELTS Band consistently achieved by students, meeting entry requirements of top-ranked institutions worldwide.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background: var(--cream);">
+  <div class="section-inner">
+    <p class="section-eyebrow">Academic Background</p>
+    <h2 class="section-heading">Education</h2>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Bachelor of Business Administration (BBA)</div>
+        <div class="edu-school">Lumbini Banijya Campus – Tribhuvan University, Nepal &nbsp;·&nbsp; Accounting &amp; Finance</div>
+      </div>
+      <div class="edu-year">2020 – 2024</div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Higher Secondary (+2) — Biology / General Science</div>
+        <div class="edu-school">Manimukunda Secondary School, Nepal</div>
+      </div>
+      <div class="edu-year">2017 – 2019</div>
+    </div>
+
+    <div style="margin-top: 2.5rem;">
+      <p class="section-eyebrow" style="margin-bottom: 1rem;">Professional Certifications</p>
+      <div class="cert-list">
+        <span class="cert-badge">Australia Counsellor Course</span>
+        <span class="cert-badge">Canada Counsellor Course</span>
+        <span class="cert-badge">Pearson PTE – Train the Trainer</span>
+        <span class="cert-badge">Accounting Training (Tally ERP)</span>
+        <span class="cert-badge">Basic Accounting Training</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-heading">Let's Connect</h2>
+    <p class="contact-tagline">Open to L&amp;D, HR Operations, and client-facing roles in multinational organisations.</p>
+    <div class="contact-links">
+      <a href="mailto:bhandarianil.444@gmail.com" class="contact-link">
+        ✉️ &nbsp;bhandarianil.444@gmail.com
+      </a>
+      <a href="tel:+9779867512274" class="contact-link">
+        📞 &nbsp;+977-9867512274
+      </a>
+      <a href="https://linkedin.com/in/anilbhandari-4b43ab169" target="_blank" rel="noopener" class="contact-link">
+        🔗 &nbsp;LinkedIn Profile
+      </a>
+      <a href="#" class="contact-link">
+        📍 &nbsp;Butwal, Lumbini, Nepal
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2025 Anil Bhandari &nbsp;·&nbsp; IELTS Trainer &amp; Education Professional &nbsp;·&nbsp; Butwal, Nepal
+</footer>
+
+<script>
+  function countUp(id, target, duration, isDecimal) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = isDecimal ? (6.5 + ease * 1) : Math.round(ease * target);
+      el.textContent = isDecimal ? val.toFixed(1) : val;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        countUp('cnt-students', 200, 1800, false);
+        countUp('cnt-countries', 5, 1200, false);
+        countUp('cnt-years', 3, 1000, false);
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const panel = document.getElementById('stats-panel');
+  if (panel) observer.observe(panel);
+</script>
+</body>
+</html>
